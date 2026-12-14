@@ -19,11 +19,21 @@
     .down { position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 8px 12px; color: #111; opacity: 0.45; font-size: 22px; text-decoration: none; }
     .about { position: relative; max-width: 640px; margin: 0 auto; padding: 80px 24px 110px; }
     .about p { margin: 0 0 1.1em; }
-    /* The way back to jasper-curtis.com: Jasper's cow, small and faint until reached for. */
-    .home { position: fixed; top: calc(18px + env(safe-area-inset-top)); right: 20px; z-index: 5; display: block; opacity: 0.4; }
-    .home img { display: block; width: 24px; height: auto; }
-    .home:hover, .home:focus-visible { opacity: 0.9; transform: rotate(-8deg); }
-    @media (prefers-reduced-motion: no-preference) { .home { transition: opacity 0.2s ease, transform 0.2s ease; } }
+    /* The way back to jasper-curtis.com: the name as it is set there, in place of the cow
+       for now. Bold Courier mixed with My Map's drawn letters, in muted red, yellow and blue;
+       the letters line up when you reach for it. */
+    .home { position: fixed; top: calc(18px + env(safe-area-inset-top)); right: 20px; z-index: 5; display: block; text-decoration: none; font-size: 20px; line-height: 1; }
+    .jc-name { display: inline-block; white-space: nowrap; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 4px #fff); }
+    .jc-l { display: inline-block; width: .6em; color: var(--c); font: 700 1em/1 "Courier New", Courier, monospace; -webkit-text-stroke: .025em currentColor; text-align: center; transform: translateY(var(--dy)) rotate(var(--r)); }
+    .jc-sp { width: .45em; }
+    /* a drawn letter: the white-on-clear sprite as a mask, filled with its ink, on Courier's baseline */
+    .jc-d { --cell: .9306em; height: var(--cell); vertical-align: calc(var(--cell) * -52 / 220); background: var(--c);
+      -webkit-mask: url(name-letters.png) no-repeat; mask: url(name-letters.png) no-repeat;
+      -webkit-mask-size: calc(var(--cell) * 6) var(--cell); mask-size: calc(var(--cell) * 6) var(--cell);
+      -webkit-mask-position: calc(var(--g) * var(--cell) * -1 + (.6em - var(--cell)) / 2) 0;
+      mask-position: calc(var(--g) * var(--cell) * -1 + (.6em - var(--cell)) / 2) 0; }
+    .home:hover .jc-l, .home:focus-visible .jc-l { transform: none; }
+    @media (prefers-reduced-motion: no-preference) { .jc-l { transition: transform .45s cubic-bezier(.2, .7, .2, 1); } }
   </style>
 </head>
 <body>
@@ -36,7 +46,7 @@
     </div>
     <a class="down" href="#about" aria-label="About">↓</a>
   </section>
-  <a class="home" href="https://jasper-curtis.com/" aria-label="Jasper Curtis"><img src="cow.png" alt=""></a>
+  <a class="home" href="https://jasper-curtis.com/" aria-label="Jasper Curtis"><span class="jc-name" aria-hidden="true"><span class="jc-l jc-d" style="--c:rgb(58 80 132);--dy:0em;--r:-1deg;--g:0"></span><span class="jc-l" style="--c:rgb(176 74 62);--dy:-0.015em;--r:0deg">a</span><span class="jc-l jc-d" style="--c:rgb(184 142 58);--dy:0.012em;--r:-1.5deg;--g:1"></span><span class="jc-l" style="--c:rgb(58 80 132);--dy:0em;--r:0deg">p</span><span class="jc-l jc-d" style="--c:rgb(176 74 62);--dy:-0.02em;--r:1deg;--g:2"></span><span class="jc-l jc-d" style="--c:rgb(58 80 132);--dy:0em;--r:0deg;--g:4"></span><span class="jc-l jc-sp"></span><span class="jc-l" style="--c:rgb(176 74 62);--dy:0em;--r:-1deg">c</span><span class="jc-l jc-d" style="--c:rgb(184 142 58);--dy:0.015em;--r:0deg;--g:3"></span><span class="jc-l" style="--c:rgb(58 80 132);--dy:-0.01em;--r:1deg">r</span><span class="jc-l jc-d" style="--c:rgb(176 74 62);--dy:0em;--r:1.5deg;--g:5"></span><span class="jc-l" style="--c:rgb(58 80 132);--dy:-0.015em;--r:0deg">i</span><span class="jc-l jc-d" style="--c:rgb(184 142 58);--dy:0.01em;--r:-1deg;--g:1"></span></span></a>
 
   <section class="about" id="about">
     <!-- Jasper's writing about Glyphics. Add paragraphs as more <p> tags. -->
